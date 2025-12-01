@@ -1,0 +1,33 @@
+{
+  "name": "legacy-ecommerce-app",
+  "version": "3.2.1",
+  "description": "Legacy e-commerce platform built in 2017",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "build": "webpack --config webpack.config.js --mode production",
+    "build:dev": "webpack --config webpack.config.js --mode development",
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
+    "lint": "eslint src/**/*.js",
+    "lint:fix": "eslint src/**/*.js --fix",
+    "migrate": "node scripts/migrate-database.js",
+    "seed": "node scripts/seed-data.js",
+    "deploy": "npm run build && npm run migrate && pm2 restart all"
+  },
+  "dependencies": {
+    "express": "^4.17.1",
+    "pg": "^8.7.1",
+    "bcrypt": "^5.0.1",
+    "jsonwebtoken": "^8.5.1",
+    "stripe": "^8.200.0",
+    "nodemailer": "^6.7.2"
+  },
+  "devDependencies": {
+    "webpack": "^5.65.0",
+    "nodemon": "^2.0.15",
+    "jest": "^27.4.5",
+    "eslint": "^8.5.0"
+  }
+}
